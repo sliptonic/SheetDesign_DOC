@@ -1,0 +1,52 @@
+name: docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # The mechanical checks of STYLE.md and of structure.yml. The facts, the generated content,
+      # and the figures are in the repository: they need a FreeCAD that runs, and this job has none.
+      - name: Lint
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 tools/lint.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - run: npm ci
+
+      - name: Build site
+        run: npx antora --fetch --stacktrace antora-playbook.yml
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: build/site
+
+      - name: Deploy (push to main)
+        if: github.event_name == 'push'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/site
+          commit_message: 'deploy: ${{ github.sha }}'

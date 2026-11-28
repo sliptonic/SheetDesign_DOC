@@ -1,0 +1,39 @@
+= Organize a design with several pieces
+:page-form: how-to
+:page-status: draft
+:page-sources: App/Features.cpp, SheetDesignCommands.py
+:description: Put each piece in its own part container, and share one Sheet Rule between the pieces.
+
+A design can have more than one xref:reference/glossary.adoc#piece-container[Piece]: a box and its cover, or a housing and its lid. This procedure keeps the tree view clear.
+
+== Steps
+
+. For each piece, make a part container with the command *Create part* of the FreeCAD _Structure_ toolbar.
+. Give each part container the name of its piece.
+. Make the Body of each piece in its part container.
+. Make the part in the Body.
+. Select the last feature of the part and select menu:Sheet Design[Flat Pattern].
+
+The Flat Pattern goes into the part container, beside the Body.
+
+== Share one Sheet Rule
+
+.Each part uses the nearest Sheet Rule
+image::explanation/rules-and-materials/search.svg[A document tree with a Sheet Rule at the top, a Sheet Rule in a group, and a Sheet Rule in one Body.,600]
+
+A part looks for a xref:reference/glossary.adoc#sheet-rule[Sheet Rule] in its Body. If the Body has none, the part looks in the container of the Body, and then up to the top of the document.
+
+* For one rule for all pieces, put the Sheet Rule at the top of the document. Delete the rules in the Bodies.
+* For one rule for some pieces, put their part containers in a group. Select the group and select menu:Sheet Design[Sheet Rule].
+* For a different rule for one piece, select its Body and select menu:Sheet Design[Sheet Rule].
+
+== Result
+
+The tree view has one part container for each piece. Each part container holds a Body and a Flat Pattern.
+
+To see which rule a part uses, double-click its first feature. The panel shows the rule and where the part found it.
+
+== Related
+
+* You can move Flat Patterns and drawing pages into a group of your own.
+* xref:explanation/rules-and-materials.adoc[Sheet rules and materials]
