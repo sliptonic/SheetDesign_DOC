@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Close the corners of a tray :: FreeCAD Sheet Design documentation (prototype)</title>
+    <link rel="prev" href="fold-a-blank.html">
+    <link rel="next" href="cut-across-a-bend.html">
+    <meta name="description" content="Add flanges on adjacent edges with a closed corner, and add a corner relief.">
+    <meta name="generator" content="Antora 3.1.15">
+<link rel="stylesheet" href="../../../_/css/site.css">
+<link rel="stylesheet" href="../../../_/css/freecad.css">
+<script type="module">
+// A literal block with the role "mermaid" is drawn as a diagram. Without JavaScript, or when the
+// library does not load, the block stays readable as text.
+document.addEventListener('DOMContentLoaded', async () => {
+  const blocks = document.querySelectorAll('.literalblock.mermaid pre')
+  if (!blocks.length) return
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs')
+  blocks.forEach((pre) => { pre.classList.add('mermaid'); pre.style.background = 'none'; pre.style.boxShadow = 'none' })
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' })
+  await mermaid.run({ nodes: blocks })
+})
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://sliptonic.github.io/SheetDesign_DOC">FreeCAD Sheet Design documentation (prototype)</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item fc-version">
+          <label class="fc-version-label" for="fc-version-select">Version</label>
+          <select id="fc-version-select" class="fc-version-select" aria-label="Documentation version" onchange="if (this.value) window.location.href = this.value">
+            <option value="../index.html" selected>DEV (prototype)</option>
+          </select>
+        </div>
+        <a class="navbar-item" href="https://github.com/sliptonic/SheetDesign_DOC">Repository</a>
+        <a class="navbar-item" href="https://wiki.freecad.org/">FreeCAD wiki</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="sheetdesign" data-version="DEV">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">FreeCAD Sheet Design</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Sheet Design</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../tutorials/index.html">Tutorials</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tutorials/first-bracket.html">Your first sheet metal part</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tutorials/first-box.html">Your first folded box</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">How-to guides</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Start a part</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="start-from-a-solid.html">Make a sheet part from a solid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="fold-a-blank.html">Fold a flat blank</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Shape a part</span>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="close-corners.html">Close the corners of a tray</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="cut-across-a-bend.html">Cut an opening across a bend</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bend data and materials</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="use-shop-bend-data.html">Use the bend data of your shop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="assign-a-material.html">Take bend data from a material</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Organize and output</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="organize-several-pieces.html">Organize a design with several pieces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="make-a-drawing.html">Make a drawing of a flat pattern</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="export-a-flat-pattern.html">Export a flat pattern to DXF or SVG</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="check-the-fold.html">Check how a part folds</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../explanation/index.html">Concepts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/sheet-model.html">The sheet model</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/entries.html">Three ways to start a part</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/other-workbenches.html">Sheet Design and other workbenches</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/fold-and-bend.html">Fold, bend, and score</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/bend-data.html">K-factor, bend allowance, and bend deduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/rules-and-materials.html">Sheet rules and materials</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/overlap.html">Overlap</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/sheet-metal-and-packaging.html">Sheet metal and packaging</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../reference/index.html">Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Start a part</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/sheet-rule.html">Sheet Rule</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/base-panel.html">Base Panel</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/base-shape.html">Base Shape</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/fold-blank.html">Fold Blank</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/unfold.html">Unfold</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/convert.html">Convert</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Features</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/flange.html">Flange</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/hem.html">Hem</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/extend.html">Extend</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/sketched-bend.html">Sketched Bend</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/cut.html">Cut</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/corner-relief.html">Corner Relief</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/form.html">Form</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/perforation.html">Perforation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Output</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/flat-pattern.html">Flat Pattern</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/flat-pattern-drawing.html">Flat Pattern Drawing</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/export-flat-pattern.html">Export Flat Pattern</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/material-models.html">Material models</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/export-layers.html">Export layers</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/box-styles.html">Box Style Catalog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/glossary.html">Glossary</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">FreeCAD Sheet Design</span>
+    <span class="version">DEV (prototype)</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../index.html">FreeCAD Sheet Design</a></div>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">DEV (prototype)</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">FreeCAD Sheet Design</a></li>
+    <li><a href="index.html">How-to guides</a></li>
+    <li>Shape a part</li>
+    <li><a href="close-corners.html">Close the corners of a tray</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/sliptonic/SheetDesign_DOC/edit/main/modules/ROOT/pages/how-to/close-corners.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Close the corners of a tray</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Flanges on adjacent edges leave an open corner. One Flange feature with more than one edge can close the corner.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/how-to/close-corners/types.png" alt="Two trays. The walls of the first tray have a gap at each corner. The walls of the second tray meet at each corner." width="640">
+</div>
+<div class="title">Figure 1. Open corners (left) and closed corners (right)</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="steps"><a class="anchor" href="#steps"></a>Steps</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Select the top edges of the base on all sides that get a wall. Hold <kbd>Ctrl</kbd> to select more than one edge.</p>
+</li>
+<li>
+<p>Select <span class="image"><img src="../_images/SheetDesign_Flange.svg" alt="Flange" width="16"></span> <span class="menuseq"><b class="menu">Sheet Design</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Flange</b></span>.</p>
+</li>
+<li>
+<p>Set the <strong>Length</strong> of the walls.</p>
+</li>
+<li>
+<p>In the group <em>Corners</em>, select the <strong>Corner type</strong>.</p>
+</li>
+<li>
+<p>Set the <strong>Corner gap</strong>, if the corner needs a gap for a weld or for the tool.</p>
+</li>
+<li>
+<p>Press <b class="button">OK</b>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The corner types:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Open</code>: no change. Each wall ends at its bend.</p>
+</li>
+<li>
+<p><code>Butt</code>: the two walls meet at their inner edges.</p>
+</li>
+<li>
+<p><code>Overlap</code>: the first wall covers the end of the second.</p>
+</li>
+<li>
+<p><code>Underlap</code>: the second wall covers the end of the first.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="add-a-corner-relief"><a class="anchor" href="#add-a-corner-relief"></a>Add a corner relief</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The material at a corner where two bends meet cannot bend cleanly. A relief removes it.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Select the part.</p>
+</li>
+<li>
+<p>Select <span class="image"><img src="../_images/SheetDesign_CornerRelief.svg" alt="Corner Relief" width="16"></span> <span class="menuseq"><b class="menu">Sheet Design</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Corner Relief</b></span>.</p>
+</li>
+<li>
+<p>Select the <strong>Type</strong> and set the <strong>Size</strong>.</p>
+</li>
+<li>
+<p>Press <b class="button">OK</b>.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="result"><a class="anchor" href="#result"></a>Result</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The walls meet at the corners. The <strong>Overlap</strong> property of the Flange is zero.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="related"><a class="anchor" href="#related"></a>Related</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The corner types are for bends of 90 degrees.</p>
+</li>
+<li>
+<p><a href="../reference/commands/flange.html" class="xref page">Flange</a></p>
+</li>
+<li>
+<p><a href="../explanation/overlap.html" class="xref page">Overlap</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="fold-a-blank.html">Fold a flat blank</a></span>
+  <span class="next"><a href="cut-across-a-bend.html">Cut an opening across a bend</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>
