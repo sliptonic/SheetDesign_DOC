@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Cut by Solid :: FreeCAD Sheet Design documentation (prototype)</title>
+    <link rel="prev" href="cut.html">
+    <link rel="next" href="corner-relief.html">
+    <meta name="description" content="Cut a sheet part with the shape of a different solid, for example a product in a box insert.">
+    <meta name="generator" content="Antora 3.1.15">
+<link rel="stylesheet" href="../../../../_/css/site.css">
+<link rel="stylesheet" href="../../../../_/css/freecad.css">
+<script type="module">
+// A literal block with the role "mermaid" is drawn as a diagram. Without JavaScript, or when the
+// library does not load, the block stays readable as text.
+document.addEventListener('DOMContentLoaded', async () => {
+  const blocks = document.querySelectorAll('.literalblock.mermaid pre')
+  if (!blocks.length) return
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs')
+  blocks.forEach((pre) => { pre.classList.add('mermaid'); pre.style.background = 'none'; pre.style.boxShadow = 'none' })
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' })
+  await mermaid.run({ nodes: blocks })
+})
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://sliptonic.github.io/SheetDesign_DOC">FreeCAD Sheet Design documentation (prototype)</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item fc-version">
+          <label class="fc-version-label" for="fc-version-select">Version</label>
+          <select id="fc-version-select" class="fc-version-select" aria-label="Documentation version" onchange="if (this.value) window.location.href = this.value">
+            <option value="../../index.html" selected>DEV (prototype)</option>
+          </select>
+        </div>
+        <a class="navbar-item" href="https://github.com/sliptonic/SheetDesign_DOC">Repository</a>
+        <a class="navbar-item" href="https://wiki.freecad.org/">FreeCAD wiki</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="sheetdesign" data-version="DEV">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../../index.html">FreeCAD Sheet Design</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Sheet Design</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../tutorials/index.html">Tutorials</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tutorials/first-bracket.html">Your first sheet metal part</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tutorials/first-box.html">Your first folded box</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../how-to/index.html">How-to guides</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Start a part</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/start-from-a-solid.html">Make a sheet part from a solid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/fold-a-blank.html">Fold a flat blank</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Shape a part</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/close-corners.html">Close the corners of a tray</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/cut-across-a-bend.html">Cut an opening across a bend</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bend data and materials</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/use-shop-bend-data.html">Use the bend data of your shop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/assign-a-material.html">Take bend data from a material</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Organize and output</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/organize-several-pieces.html">Organize a design with several pieces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/hold-a-product.html">Make an insert that holds a product</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/make-a-drawing.html">Make a drawing of a flat pattern</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/export-a-flat-pattern.html">Export a flat pattern to DXF or SVG</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/check-the-fold.html">Check how a part folds</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../explanation/index.html">Concepts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/sheet-model.html">The sheet model</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/entries.html">Three ways to start a part</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/other-workbenches.html">Sheet Design and other workbenches</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/fold-and-bend.html">Fold, bend, and score</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/bend-data.html">K-factor, bend allowance, and bend deduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/rules-and-materials.html">Sheet rules and materials</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/overlap.html">Overlap</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/sheet-metal-and-packaging.html">Sheet metal and packaging</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Start a part</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sheet-rule.html">Sheet Rule</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="base-panel.html">Base Panel</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="base-shape.html">Base Shape</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="fold-blank.html">Fold Blank</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="unfold.html">Unfold</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="convert.html">Convert</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Features</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="flange.html">Flange</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="hem.html">Hem</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="extend.html">Extend</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sketched-bend.html">Sketched Bend</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="cut.html">Cut</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="cut-by-solid.html">Cut by Solid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="corner-relief.html">Corner Relief</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="form.html">Form</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="perforation.html">Perforation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Output</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="flat-pattern.html">Flat Pattern</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="flat-pattern-drawing.html">Flat Pattern Drawing</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="export-flat-pattern.html">Export Flat Pattern</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../material-models.html">Material models</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../export-layers.html">Export layers</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../box-styles.html">Box Style Catalog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../glossary.html">Glossary</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scripting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../python-api.html">Python API</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">FreeCAD Sheet Design</span>
+    <span class="version">DEV (prototype)</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../../index.html">FreeCAD Sheet Design</a></div>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../../index.html">DEV (prototype)</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">FreeCAD Sheet Design</a></li>
+    <li><a href="../index.html">Reference</a></li>
+    <li>Features</li>
+    <li><a href="cut-by-solid.html">Cut by Solid</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/sliptonic/SheetDesign_DOC/edit/main/modules/ROOT/pages/reference/commands/cut-by-solid.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Cut by Solid</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="openblock fcinfobox">
+<div class="content">
+<div class="paragraph fcTitle">
+<p><span class="image"><img src="../../_images/SheetDesign_CutBySolid.svg" alt="Cut by Solid" width="32"></span> <strong>Cut by Solid</strong></p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Menu location</dt>
+<dd>
+<p><span class="menuseq"><b class="menu">Sheet Design</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Cut by Solid</b></span></p>
+</dd>
+<dt class="hdlist1">Workbenches</dt>
+<dd>
+<p><a href="../../index.html" class="xref page">Sheet Design</a></p>
+</dd>
+<dt class="hdlist1">Available in</dt>
+<dd>
+<p>menu and toolbar</p>
+</dd>
+<dt class="hdlist1">Command name</dt>
+<dd>
+<p><code>SheetDesign_CutBySolid</code></p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p><em>Cuts the selected sheet design feature with the shape of the selected solid, for example a product in a box insert. Each panel that the solid touches gets a cut.</em></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="description"><a class="anchor" href="#description"></a>Description</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Cut by Solid cuts a sheet part with the shape of a different solid. The solid is usually the product that a box insert holds. Each <a href="../glossary.html#panel" class="xref page">Panel</a> that the solid touches gets a cut. The other Panels do not change.</p>
+</div>
+<div class="paragraph">
+<p>The cut goes straight through the sheet, at 90 degrees to the Panel. Its outline is the projection of the solid on the Panel, made larger by the <a href="../glossary.html#clearance" class="xref page">Clearance</a>. Thus the opening is large enough for the solid on the two sides of the sheet.</p>
+</div>
+<div class="paragraph">
+<p>The <a href="../glossary.html#insertion-direction" class="xref page">Insertion Direction</a> tells the command how the solid goes into the part. With a direction, the cut also opens a path for the solid.</p>
+</div>
+<div class="paragraph">
+<p>The Flat Pattern shows each cut. If you move or change the solid, the cuts and the Flat Pattern update.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../../_images/how-to/hold-a-product/insert.png" alt="A product above four partition cards that interlock. Each card has a cut that opens to its top edge and follows the outline of the product." width="600">
+</div>
+<div class="title">Figure 1. Four partition cards with a cradle for the product. The product goes in from the top.</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="usage"><a class="anchor" href="#usage"></a>Usage</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Put the solid in its position in the design.</p>
+</li>
+<li>
+<p>Select the last feature of the sheet part.</p>
+</li>
+<li>
+<p>Hold <kbd>Ctrl</kbd> and select the solid.</p>
+</li>
+<li>
+<p>Select <span class="image"><img src="../../_images/SheetDesign_CutBySolid.svg" alt="Cut by Solid" width="16"></span> <span class="menuseq"><b class="menu">Sheet Design</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Cut by Solid</b></span>.</p>
+</li>
+<li>
+<p>Set the <strong>Clearance</strong> and the <strong>Insertion</strong> in the task panel.</p>
+</li>
+<li>
+<p>Press <b class="button">OK</b>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The command keeps the solid visible. It hides the feature before the cut.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="options"><a class="anchor" href="#options"></a>Options</h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="../../_images/reference/commands/cut-by-solid/panel.png" alt="The task panel with the name of the solid" width="the clearance" height="the insertion list">
+</div>
+<div class="title">Figure 2. The task panel of Cut by Solid</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Solid</strong>: the name of the solid. To use a different solid, change the property <strong>Tool</strong>.</p>
+</li>
+<li>
+<p><strong>Clearance</strong>: the gap between the solid and the edge of the cut.</p>
+</li>
+<li>
+<p><strong>Insertion</strong>: the side from which the solid goes into the part:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>None</code>: the cut is a closed opening. Use it if you assemble the part around the solid.</p>
+</li>
+<li>
+<p><code>From the top (+Z)</code>, <code>From the bottom (-Z)</code>, <code>From +X</code>, <code>From -X</code>, <code>From +Y</code>, <code>From -Y</code>: the solid comes from that side. The directions are in the coordinates of the solid.</p>
+</li>
+<li>
+<p><code>Other</code>: the property <strong>Insertion Direction</strong> has a different direction. The list shows it, but you cannot select it.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Refine shape</strong>: merges faces of the solid that are on the same surface.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The effect of the Insertion Direction is different for each Panel:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">The direction and the Panel</th>
+<th class="tableblock halign-left valign-top">The cut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No direction</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The projection of the solid in the sheet. A closed opening.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parallel to the Panel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The projection, continued to the edge of the Panel against the direction. The solid can slide in.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">At 90 degrees to the Panel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The projection of all of the solid that goes through the Panel. Thus the widest part of the solid can pass.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">At a different angle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An error.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="properties"><a class="anchor" href="#properties"></a>Properties</h2>
+<div class="sectionbody">
+<div class="ulist">
+<div class="title">Sheet Design</div>
+<ul>
+<li>
+<p><strong>Clearance</strong> (Length): Gap between the solid and the edge of the cut. Default: <code>1.00 mm</code>.</p>
+</li>
+<li>
+<p><strong>Insertion Direction</strong> (Vector): Direction in which the solid moves when it goes into the part, in the coordinates of the solid. Zero: the cut is a closed opening. Parallel to a panel: the cut goes on to the edge of the panel. At 90 degrees to a panel: the cut lets all of the solid go through. Default: <code>Vector (0.0, 0.0, 0.0)</code>.</p>
+</li>
+<li>
+<p><strong>Refine</strong> (Bool): Merge the faces of the folded solid that are on the same surface. Default: <code>True</code>.</p>
+</li>
+<li>
+<p><strong>Source</strong> (Link): Feature to cut.</p>
+</li>
+<li>
+<p><strong>Tool</strong> (Link): Solid that gives the shape of the cut, for example the product in a box insert.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Output (read-only)</div>
+<ul>
+<li>
+<p><strong>Overlap</strong> (Volume): Volume of material that two or more panels have in the same space. Zero for a part that can exist.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="notes-and-limitations"><a class="anchor" href="#notes-and-limitations"></a>Notes and limitations</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Only a Panel that the solid touches gets a cut. A cover above the solid stays closed, although the solid went through its place before the cover was closed.</p>
+</li>
+<li>
+<p>A solid that touches a bend gives an error. Move the solid away from the bend, or cut the opening across the bend with a <a href="cut.html" class="xref page">Cut</a> in the Flat Pattern.</p>
+</li>
+<li>
+<p>A cut that removes a full Panel, or that divides a Panel into two parts, gives an error.</p>
+</li>
+<li>
+<p>The Insertion Direction is in the coordinates of the solid. Thus "From the top" stays the top of the product when the part container of a card turns the card.</p>
+</li>
+<li>
+<p>The outline of a free-form surface is calculated at levels in the sheet. Between two levels, the cut can be smaller than the solid by a small distance. Set a Clearance that is larger than this distance.</p>
+</li>
+<li>
+<p>The solid can be in a different part container, in an Assembly, or the target of a Link. The command uses the global position of the solid.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="related"><a class="anchor" href="#related"></a>Related</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../../how-to/hold-a-product.html" class="xref page">Make an insert that holds a product</a></p>
+</li>
+<li>
+<p><a href="../../how-to/organize-several-pieces.html" class="xref page">Organize a design with several pieces</a></p>
+</li>
+<li>
+<p><a href="cut.html" class="xref page">Cut</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="cut.html">Cut</a></span>
+  <span class="next"><a href="corner-relief.html">Corner Relief</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../../_/js/site.js" data-ui-root-path="../../../../_"></script>
+<script async src="../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../_/js/vendor/lunr.js"></script>
+<script src="../../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../../.." data-snippet-length="100" data-stylesheet="../../../../_/css/search.css"></script>
+<script async src="../../../../search-index.js"></script>
+  </body>
+</html>

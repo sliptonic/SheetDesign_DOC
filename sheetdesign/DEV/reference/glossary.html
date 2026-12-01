@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Glossary :: FreeCAD Sheet Design documentation (prototype)</title>
     <link rel="prev" href="box-styles.html">
+    <link rel="next" href="python-api.html">
     <meta name="description" content="The vocabulary of the Sheet Design workbench, from ADR-000 in the FreeCAD source tree.">
     <meta name="generator" content="Antora 3.1.15">
 <link rel="stylesheet" href="../../../_/css/site.css">
@@ -126,6 +127,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     <a class="nav-link" href="../how-to/organize-several-pieces.html">Organize a design with several pieces</a>
   </li>
   <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/hold-a-product.html">Make an insert that holds a product</a>
+  </li>
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../how-to/make-a-drawing.html">Make a drawing of a flat pattern</a>
   </li>
   <li class="nav-item" data-depth="3">
@@ -216,6 +220,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     <a class="nav-link" href="commands/cut.html">Cut</a>
   </li>
   <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/cut-by-solid.html">Cut by Solid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="commands/corner-relief.html">Corner Relief</a>
   </li>
   <li class="nav-item" data-depth="3">
@@ -256,6 +263,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   </li>
   <li class="nav-item is-current-page" data-depth="3">
     <a class="nav-link" href="glossary.html">Glossary</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scripting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="python-api.html">Python API</a>
   </li>
 </ul>
   </li>
@@ -1135,6 +1151,39 @@ An <em>Avoid</em> list names words that the documentation does not use for the t
 </div>
 </div>
 <div class="sect2">
+<h3 id="cut-by-solid"><a class="anchor" href="#cut-by-solid"></a>Cut by Solid</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::CutBySolid`</em></p>
+</div>
+<div class="paragraph">
+<p>A Cut with the shape of a solid that is not part of the sheet, for example a product in a box insert. Each Panel that the solid touches gets a cut straight through the Thickness. The outline of the cut is the projection of the solid on the Panel, made larger by the <strong>Clearance</strong>. Thus the cut is large enough for the solid on the two sides of the sheet.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> a solid that touches a Bend gives an error. Cut by Solid cuts Panels only.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="clearance"><a class="anchor" href="#clearance"></a>Clearance</h3>
+<div class="paragraph">
+<p><em>`CutBySolid.Clearance`</em></p>
+</div>
+<div class="paragraph">
+<p>The gap between the solid and the edge of a Cut by Solid.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="insertion-direction"><a class="anchor" href="#insertion-direction"></a>Insertion Direction</h3>
+<div class="paragraph">
+<p><em>`CutBySolid.InsertionDirection`</em></p>
+</div>
+<div class="paragraph">
+<p>The direction in which the solid moves when it goes into the part, in the coordinates of the solid (the solid moves, thus its own frame gives the direction; a Body that its container turns does not change it). A zero vector: the cut is a closed opening. Parallel to a Panel: the cut goes on to the edge of the Panel, thus the solid can go in. At 90 degrees to a Panel: the cut lets all of the solid that goes through the Panel pass. Another angle gives an error.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "insert direction", "approach vector".</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="unfold"><a class="anchor" href="#unfold"></a>Unfold</h3>
 <div class="paragraph">
 <p><em>`SheetDesign::Unfold`</em></p>
@@ -1225,6 +1274,7 @@ An <em>Avoid</em> list names words that the documentation does not use for the t
 </div>
 <nav class="pagination">
   <span class="prev"><a href="box-styles.html">Box Style Catalog</a></span>
+  <span class="next"><a href="python-api.html">Python API</a></span>
 </nav>
 </article>
   </div>

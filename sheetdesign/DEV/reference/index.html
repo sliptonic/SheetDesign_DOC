@@ -127,6 +127,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     <a class="nav-link" href="../how-to/organize-several-pieces.html">Organize a design with several pieces</a>
   </li>
   <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/hold-a-product.html">Make an insert that holds a product</a>
+  </li>
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../how-to/make-a-drawing.html">Make a drawing of a flat pattern</a>
   </li>
   <li class="nav-item" data-depth="3">
@@ -217,6 +220,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     <a class="nav-link" href="commands/cut.html">Cut</a>
   </li>
   <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/cut-by-solid.html">Cut by Solid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="commands/corner-relief.html">Corner Relief</a>
   </li>
   <li class="nav-item" data-depth="3">
@@ -257,6 +263,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="glossary.html">Glossary</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scripting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="python-api.html">Python API</a>
   </li>
 </ul>
   </li>
@@ -359,6 +374,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 <p><span class="image"><img src="../_images/SheetDesign_Cut.svg" alt="SheetDesign Cut" width="20"></span> <a href="commands/cut.html" class="xref page">Cut</a>: Cuts the selected sketch through the selected feature: on a folded panel, in the flat pattern, or wrapped.</p>
 </li>
 <li>
+<p><span class="image"><img src="../_images/SheetDesign_CutBySolid.svg" alt="SheetDesign CutBySolid" width="20"></span> <a href="commands/cut-by-solid.html" class="xref page">Cut by Solid</a>: Cuts the selected sheet design feature with the shape of the selected solid, for example a product in a box insert. Each panel that the solid touches gets a cut.</p>
+</li>
+<li>
 <p><span class="image"><img src="../_images/SheetDesign_CornerRelief.svg" alt="SheetDesign CornerRelief" width="20"></span> <a href="commands/corner-relief.html" class="xref page">Corner Relief</a>: Cuts an opening at each corner where two bends of one panel meet.</p>
 </li>
 <li>
@@ -405,6 +423,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 </li>
 <li>
 <p><a href="glossary.html" class="xref page">Glossary</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="scripting"><a class="anchor" href="#scripting"></a>Scripting</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="python-api.html" class="xref page">Python API</a>: The reader makes and changes a sheet part in a Python script, reads its sheet model, and gets its outputs without the graphical interface.</p>
 </li>
 </ul>
 </div>

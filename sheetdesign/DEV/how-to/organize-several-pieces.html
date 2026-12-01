@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Organize a design with several pieces :: FreeCAD Sheet Design documentation (prototype)</title>
     <link rel="prev" href="assign-a-material.html">
-    <link rel="next" href="make-a-drawing.html">
-    <meta name="description" content="Put each piece in its own part container, and share one Sheet Rule between the pieces.">
+    <link rel="next" href="hold-a-product.html">
+    <meta name="description" content="Put each piece in its own part container, place the containers, and share one Sheet Rule between the pieces.">
     <meta name="generator" content="Antora 3.1.15">
 <link rel="stylesheet" href="../../../_/css/site.css">
 <link rel="stylesheet" href="../../../_/css/freecad.css">
@@ -127,6 +127,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     <a class="nav-link" href="organize-several-pieces.html">Organize a design with several pieces</a>
   </li>
   <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="hold-a-product.html">Make an insert that holds a product</a>
+  </li>
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="make-a-drawing.html">Make a drawing of a flat pattern</a>
   </li>
   <li class="nav-item" data-depth="3">
@@ -217,6 +220,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     <a class="nav-link" href="../reference/commands/cut.html">Cut</a>
   </li>
   <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/commands/cut-by-solid.html">Cut by Solid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../reference/commands/corner-relief.html">Corner Relief</a>
   </li>
   <li class="nav-item" data-depth="3">
@@ -257,6 +263,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../reference/glossary.html">Glossary</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scripting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../reference/python-api.html">Python API</a>
   </li>
 </ul>
   </li>
@@ -309,7 +324,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>A design can have more than one <a href="../reference/glossary.html#piece-container" class="xref page">Piece</a>: a box and its cover, or a housing and its lid. This procedure keeps the tree view clear.</p>
+<p>A design can have more than one <a href="../reference/glossary.html#piece-container" class="xref page">Piece</a>. Examples are a box and its cover, or an outer box with an insert and a product. This procedure keeps the tree view clear and puts each piece in its position.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/how-to/organize-several-pieces/tree.png" alt="The tree view with a Sheet Rule at the top" width="then one part container for the product" height="one for the outer box">
+</div>
+<div class="title">Figure 1. A design with an outer box, four partition cards, and a product. Each piece is in its own part container.</div>
 </div>
 </div>
 </div>
@@ -341,13 +362,37 @@ document.addEventListener('DOMContentLoaded', async () => {
 </div>
 </div>
 <div class="sect1">
+<h2 id="put-the-pieces-in-position"><a class="anchor" href="#put-the-pieces-in-position"></a>Put the pieces in position</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <strong>Placement</strong> of a part container gives the position of its piece in the design. Each piece keeps its own coordinates in its container.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Draw each piece in the position that is best for its sketch, for example a partition card flat on the XY plane.</p>
+</li>
+<li>
+<p>Then set the <strong>Placement</strong> of its part container. The container moves and turns the piece into its position.</p>
+</li>
+<li>
+<p>Put a product or a part from a different tool in its own part container too.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A Sheet Design feature that uses an object of a different container reads the global position of that object. Thus <a href="../reference/commands/cut-by-solid.html" class="xref page">Cut by Solid</a> cuts a card at the correct place, also if the card and the product are in different containers.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="share-one-sheet-rule"><a class="anchor" href="#share-one-sheet-rule"></a>Share one Sheet Rule</h2>
 <div class="sectionbody">
 <div class="imageblock">
 <div class="content">
 <img src="../_images/explanation/rules-and-materials/search.svg" alt="A document tree with a Sheet Rule at the top" width="a Sheet Rule in a group" height="and a Sheet Rule in one Body.">
 </div>
-<div class="title">Figure 1. Each part uses the nearest Sheet Rule</div>
+<div class="title">Figure 2. Each part uses the nearest Sheet Rule</div>
 </div>
 <div class="paragraph">
 <p>A part looks for a <a href="../reference/glossary.html#sheet-rule" class="xref page">Sheet Rule</a> in its Body. If the Body has none, the part looks in the container of the Body, and then up to the top of the document.</p>
@@ -379,6 +424,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 </div>
 </div>
 <div class="sect1">
+<h2 id="assembly"><a class="anchor" href="#assembly"></a>Assembly</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The design does not need the <a href="https://wiki.freecad.org/Assembly_Workbench">Assembly workbench</a>. Part containers and their placements are sufficient. You can also put the part containers in an Assembly, or use a Link to a piece. The Sheet Design features use the global positions, thus they follow a move of the Assembly or of the Link.</p>
+</div>
+<div class="paragraph">
+<p>The design has no check of the pieces against each other. The <a href="../reference/glossary.html#overlap" class="xref page">Overlap</a> value of a feature measures only one piece.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="related"><a class="anchor" href="#related"></a>Related</h2>
 <div class="sectionbody">
 <div class="ulist">
@@ -387,7 +443,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 <p>You can move Flat Patterns and drawing pages into a group of your own.</p>
 </li>
 <li>
+<p><a href="hold-a-product.html" class="xref page">Make an insert that holds a product</a></p>
+</li>
+<li>
 <p><a href="../explanation/rules-and-materials.html" class="xref page">Sheet rules and materials</a></p>
+</li>
+<li>
+<p><a href="../explanation/other-workbenches.html" class="xref page">Sheet Design and other workbenches</a></p>
 </li>
 </ul>
 </div>
@@ -395,7 +457,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 </div>
 <nav class="pagination">
   <span class="prev"><a href="assign-a-material.html">Take bend data from a material</a></span>
-  <span class="next"><a href="make-a-drawing.html">Make a drawing of a flat pattern</a></span>
+  <span class="next"><a href="hold-a-product.html">Make an insert that holds a product</a></span>
 </nav>
 </article>
   </div>
