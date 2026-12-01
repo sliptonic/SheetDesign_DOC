@@ -16,6 +16,7 @@
 * image:SheetDesign_Extend.svg[,20] xref:reference/commands/extend.adoc[Extend]: Moves the selected straight edge out, or adds the selected closed sketch to the panel that it touches.
 * image:SheetDesign_SketchedBend.svg[,20] xref:reference/commands/sketched-bend.adoc[Sketched Bend]: Adds a bend on each line of the selected sketch. The lines are on panels of the selected feature.
 * image:SheetDesign_Cut.svg[,20] xref:reference/commands/cut.adoc[Cut]: Cuts the selected sketch through the selected feature: on a folded panel, in the flat pattern, or wrapped.
+* image:SheetDesign_CutBySolid.svg[,20] xref:reference/commands/cut-by-solid.adoc[Cut by Solid]: Cuts the selected sheet design feature with the shape of the selected solid, for example a product in a box insert. Each panel that the solid touches gets a cut.
 * image:SheetDesign_CornerRelief.svg[,20] xref:reference/commands/corner-relief.adoc[Corner Relief]: Cuts an opening at each corner where two bends of one panel meet.
 * image:SheetDesign_Form.svg[,20] xref:reference/commands/form.adoc[Form]: Presses a tool solid into the selected sheet design feature. Select the feature, then the base face of the tool. More faces of the tool give openings.
 * image:SheetDesign_Perforation.svg[,20] xref:reference/commands/perforation.adoc[Perforation]: Cuts slots along the bends of the selected feature. Select edges on bends to cut only those bends.
@@ -32,3 +33,7 @@
 * xref:reference/export-layers.adoc[Export layers]: The reader finds the name and the content of each layer of a DXF or SVG export.
 * xref:reference/box-styles.adoc[Box Style Catalog]
 * xref:reference/glossary.adoc[Glossary]
+
+== Scripting
+
+* xref:reference/python-api.adoc[Python API]: The reader makes and changes a sheet part in a Python script, reads its sheet model, and gets its outputs without the graphical interface.

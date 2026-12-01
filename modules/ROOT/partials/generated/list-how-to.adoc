@@ -17,7 +17,8 @@
 
 == Organize and output
 
-* xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]: The reader puts each piece in a part container and shares one Sheet Rule.
+* xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]: The reader puts each piece in a part container, places the containers, shares one Sheet Rule, and knows that the design does not need the Assembly workbench.
+* xref:how-to/hold-a-product.adoc[Make an insert that holds a product]: The reader puts a product, an outer box, and partition cards in their part containers, and cuts each card to the shape of the product with Cut by Solid.
 * xref:how-to/make-a-drawing.adoc[Make a drawing of a flat pattern]: The reader makes a TechDraw page with bend notes and a bend table.
 * xref:how-to/export-a-flat-pattern.adoc[Export a flat pattern to DXF or SVG]: The reader exports a flat pattern and knows the layers of the file.
 * xref:how-to/check-the-fold.adoc[Check how a part folds]: The reader uses the Fold State and the Fold Check and sets the bend sequence.

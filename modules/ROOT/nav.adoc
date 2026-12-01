@@ -15,6 +15,7 @@
 *** xref:how-to/assign-a-material.adoc[Take bend data from a material]
 ** Organize and output
 *** xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]
+*** xref:how-to/hold-a-product.adoc[Make an insert that holds a product]
 *** xref:how-to/make-a-drawing.adoc[Make a drawing of a flat pattern]
 *** xref:how-to/export-a-flat-pattern.adoc[Export a flat pattern to DXF or SVG]
 *** xref:how-to/check-the-fold.adoc[Check how a part folds]
@@ -41,6 +42,7 @@
 *** xref:reference/commands/extend.adoc[Extend]
 *** xref:reference/commands/sketched-bend.adoc[Sketched Bend]
 *** xref:reference/commands/cut.adoc[Cut]
+*** xref:reference/commands/cut-by-solid.adoc[Cut by Solid]
 *** xref:reference/commands/corner-relief.adoc[Corner Relief]
 *** xref:reference/commands/form.adoc[Form]
 *** xref:reference/commands/perforation.adoc[Perforation]
@@ -53,3 +55,5 @@
 *** xref:reference/export-layers.adoc[Export layers]
 *** xref:reference/box-styles.adoc[Box Style Catalog]
 *** xref:reference/glossary.adoc[Glossary]
+** Scripting
+*** xref:reference/python-api.adoc[Python API]

@@ -29,6 +29,10 @@
   "sketch wall",
   "multi-bend"
  ],
+ "Insertion Direction": [
+  "insert direction",
+  "approach vector"
+ ],
  "Unfold": [
   "flatten",
   "from solid"

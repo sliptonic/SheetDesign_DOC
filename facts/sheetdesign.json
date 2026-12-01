@@ -80,6 +80,13 @@
    "toolbar": true
   },
   {
+   "name": "SheetDesign_CutBySolid",
+   "menu": "Cut by Solid",
+   "tooltip": "Cuts the selected sheet design feature with the shape of the selected solid, for example a product in a box insert. Each panel that the solid touches gets a cut",
+   "icon": "SheetDesign_CutBySolid.svg",
+   "toolbar": true
+  },
+  {
    "name": "SheetDesign_CornerRelief",
    "menu": "Corner Relief",
    "tooltip": "Cuts an opening at each corner where two bends of one panel meet",
@@ -432,6 +439,65 @@
       "Flat",
       "Wrapped"
      ]
+    }
+   ]
+  },
+  "SheetDesign::CutBySolid": {
+   "icon": "SheetDesign_CutBySolid.svg",
+   "properties": [
+    {
+     "name": "Clearance",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Gap between the solid and the edge of the cut",
+     "default": "1.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "InsertionDirection",
+     "type": "Vector",
+     "group": "Sheet Design",
+     "doc": "Direction in which the solid moves when it goes into the part, in the coordinates of the solid. Zero: the cut is a closed opening. Parallel to a panel: the cut goes on to the edge of the panel. At 90 degrees to a panel: the cut lets all of the solid go through",
+     "default": "Vector (0.0, 0.0, 0.0)",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Source",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Feature to cut",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Tool",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Solid that gives the shape of the cut, for example the product in a box insert",
+     "default": "",
+     "read_only": false,
+     "output": false
     }
    ]
   },

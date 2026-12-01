@@ -699,6 +699,34 @@ A removal of a profile through the Thickness. The profile is on a Panel (space *
 *Packaging:* slot, die cut.
 
 
+[#cut-by-solid]
+=== Cut by Solid
+
+_`SheetDesign::CutBySolid`_
+
+A Cut with the shape of a solid that is not part of the sheet, for example a product in a box insert. Each Panel that the solid touches gets a cut straight through the Thickness. The outline of the cut is the projection of the solid on the Panel, made larger by the *Clearance*. Thus the cut is large enough for the solid on the two sides of the sheet.
+
+*Note:* a solid that touches a Bend gives an error. Cut by Solid cuts Panels only.
+
+
+[#clearance]
+=== Clearance
+
+_`CutBySolid.Clearance`_
+
+The gap between the solid and the edge of a Cut by Solid.
+
+
+[#insertion-direction]
+=== Insertion Direction
+
+_`CutBySolid.InsertionDirection`_
+
+The direction in which the solid moves when it goes into the part, in the coordinates of the solid (the solid moves, thus its own frame gives the direction; a Body that its container turns does not change it). A zero vector: the cut is a closed opening. Parallel to a Panel: the cut goes on to the edge of the Panel, thus the solid can go in. At 90 degrees to a Panel: the cut lets all of the solid that goes through the Panel pass. Another angle gives an error.
+
+*Avoid:* "insert direction", "approach vector".
+
+
 [#unfold]
 === Unfold
 

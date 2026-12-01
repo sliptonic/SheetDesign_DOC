@@ -253,9 +253,156 @@ def corners():
     shoot("how-to/close-corners/types.png", shown, 35, 50)
 
 
+def _insert_scene(target, place):
+    """A product and four interlocked partition cards with Cut by Solid.
+
+    place(name, piece, frame) adds one card and returns its Base Panel. The function returns
+    the product and the cut features.
+    """
+    length, width, height, slot = 298.0, 198.0, 150.0, 75.0
+    product_shape = Part.makeBox(160.0, 110.0, 40.0, V(70.0, 45.0, 100.0))
+    vertical = [e for e in product_shape.Edges if abs(e.tangentAt(e.FirstParameter).z) > 0.99]
+    product_shape = product_shape.makeFillet(15.0, vertical)
+    product_shape = product_shape.fuse([
+        Part.makeCylinder(25.0, 10.0, V(150.0, 100.0, 140.0)),
+        Part.makeCylinder(20.0, 15.0, V(150.0, 100.0, 85.0)),
+    ]).removeSplitter()
+    product = target(product_shape)
+    cards = []
+    for i, y0 in enumerate((200.0 / 3, 400.0 / 3)):
+        piece = SheetDesignBoxStyles._card(4.0, length, height, [99.0, 199.0], "long", slot)
+        cards.append((f"Long card {i + 1}", piece, (V(1, 0, 0), V(0, 0, 1), V(1.0, y0 + 2.0, 0.0))))
+    for i, x0 in enumerate((100.0, 200.0)):
+        piece = SheetDesignBoxStyles._card(4.0, width, height, [200.0 / 3 - 1, 400.0 / 3 - 1], "short", slot)
+        cards.append((f"Short card {i + 1}", piece, (V(0, 1, 0), V(0, 0, -1), V(x0 + 2.0, 1.0, height))))
+    cuts = []
+    for name, piece, (u, v, origin) in cards:
+        w = u.cross(v)
+        matrix = FreeCAD.Matrix(u.x, v.x, w.x, origin.x, u.y, v.y, w.y, origin.y, u.z, v.z, w.z, origin.z, 0, 0, 0, 1)
+        cuts.append(place(name, piece, FreeCAD.Placement(matrix)))
+    return product, cuts
+
+
+def insert():
+    """Four partition cards with a cradle for the product, and the panel of Cut by Solid."""
+    shift = FreeCAD.Placement(V(14000.0, 0, 0), FreeCAD.Rotation())
+
+    def target(value):
+        return shape("InsertProduct", value.transformGeometry(shift.toMatrix()), (0.96, 0.55, 0.13))
+
+    def place(name, piece, frame):
+        outline = piece.face.copy()
+        outline.Placement = shift.multiply(frame)
+        key = name.replace(" ", "")
+        panel = feature("BasePanel", key, BOARD, Profile=shape(key + "Outline", outline), Rule=board)
+        return panel
+
+    product, panels = _insert_scene(target, place)
+    cuts = []
+    for panel in panels:
+        cut = feature("CutBySolid", panel.Name + "Cut", BOARD, Source=panel, Tool=product,
+                      Clearance=1.5, InsertionDirection=V(0, 0, -1))
+        LOG.write(f"  {cut.Name}: wires {len(cut.Shape.Faces)} faces, volume {cut.Shape.Volume:.0f}\n")
+        cuts.append(cut)
+    # A copy of the product above the cradles, as it goes in. A move of the product itself
+    # would move the cradles with it.
+    lifted = product.Shape.copy()
+    lifted.translate(V(0, 0, 130.0))
+    above = shape("InsertProductAbove", lifted, (0.96, 0.55, 0.13))
+    above.ViewObject.Transparency = 35
+    shoot("how-to/hold-a-product/insert.png", cuts + [above], 30, 62)
+    panel_shot("reference/commands/cut-by-solid/panel.png", cuts[0], 0, 420)
+
+
+def tree():
+    """The tree view of a design with an outer box, four cards, and a product, each a piece."""
+    from PySide import QtGui
+
+    for name in list(FreeCAD.listDocuments()):
+        FreeCAD.closeDocument(name)
+    design = FreeCAD.newDocument("Insert")
+    design.Label = "Insert"
+    rule_ = SheetDesignCommands.make_rule(design)
+    rule_.Label = "Sheet Rule (board)"
+    rule_.Thickness, rule_.BendRadius, rule_.KFactor = 4.0, 0.0, 0.5
+
+    def container(label):
+        part = design.addObject("App::Part", "Part")
+        part.Label = label
+        return part
+
+    product_part = container("Product")
+
+    def target(value):
+        obj = design.addObject("Part::Feature", "Product")
+        obj.Label = "Product solid"
+        obj.Shape = value
+        product_part.addObject(obj)
+        return obj
+
+    def piece_body(label, frame):
+        part = container(label)
+        part.Placement = frame
+        body = design.addObject("PartDesign::Body", "Body")
+        body.Label = label + " body"
+        part.addObject(body)
+        return part, body
+
+    box_piece = SheetDesignBoxStyles.style_0201(4.0, 300.0, 200.0, 160.0)[0]
+    box_part, box_body = piece_body("Outer box", FreeCAD.Placement())
+    outline = design.addObject("Part::Feature", "Blank")
+    outline.Shape = box_piece.face
+    box_part.addObject(outline)
+    scores = design.addObject("Part::Feature", "Scores")
+    scores.Shape = Part.makeCompound(box_piece.lines)
+    box_part.addObject(scores)
+    box = SheetDesignViewProviders.attach(box_body.newObject("SheetDesign::FoldBlank", "FoldBlank"))
+    box.Profile, box.BendLines, box.Angles = outline, scores, box_piece.angles
+
+    def place(name, piece, frame):
+        part, body = piece_body(name, frame)
+        outline = design.addObject("Part::Feature", "Outline")
+        outline.Shape = piece.face
+        part.addObject(outline)
+        panel = SheetDesignViewProviders.attach(body.newObject("SheetDesign::BasePanel", "BasePanel"))
+        panel.Profile = outline
+        return panel
+
+    product, panels = _insert_scene(target, place)
+    design.recompute()
+    for panel in panels:
+        body = panel.getParentGeoFeatureGroup()
+        cut = SheetDesignViewProviders.attach(body.newObject("SheetDesign::CutBySolid", "CutBySolid"))
+        cut.Source, cut.Tool, cut.Clearance, cut.InsertionDirection = panel, product, 1.5, V(0, 0, -1)
+        design.recompute()
+        SheetDesignCommands.new_flat_pattern(cut).Label = body.getParentGeoFeatureGroup().Label + " flat pattern"
+    SheetDesignCommands.new_flat_pattern(box).Label = "Outer box flat pattern"
+    design.recompute()
+    bad = [o.Label for o in design.Objects if o.isDerivedFrom("SheetDesign::Feature") and not o.isValid()]
+    LOG.write(f"  invalid features: {bad}\n")
+    FreeCADGui.updateGui()
+    trees = [w for w in FreeCADGui.getMainWindow().findChildren(QtGui.QTreeWidget) if w.topLevelItemCount() > 0]
+    widget = trees[0]
+    widget.expandAll()
+    # Show the containers and the features. The content of the Bodies of the box stays closed.
+    for item in widget.findItems("*", QtGui.Qt.MatchWildcard | QtGui.Qt.MatchRecursive):
+        if item.text(0) in ("Origin",) or item.text(0).startswith("Origin"):
+            item.setExpanded(False)
+    for obj in design.Objects:
+        if obj.Label.startswith(("Outline", "Blank", "Scores")):
+            obj.ViewObject.hide()
+    widget.resize(380, 1060)
+    widget.scrollToTop()
+    for _ in range(5):
+        FreeCADGui.updateGui()
+    target_path = os.path.join(IMAGES, "how-to/organize-several-pieces/tree.png")
+    os.makedirs(os.path.dirname(target_path), exist_ok=True)
+    widget.grab().save(target_path)
+
+
 import sys
 ONLY = os.environ.get("FIGURES", "").split(",") if os.environ.get("FIGURES") else None
-for function in (bracket, hems, overlap, cut, tray, corners):
+for function in (bracket, hems, overlap, cut, tray, corners, insert, tree):
     if ONLY and function.__name__ not in ONLY:
         continue
     run(function)

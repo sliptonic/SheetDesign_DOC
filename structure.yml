@@ -84,8 +84,12 @@ sections:
         pages:
           - path: how-to/organize-several-pieces.adoc
             title: Organize a design with several pieces
-            goal: The reader puts each piece in a part container and shares one Sheet Rule.
+            goal: The reader puts each piece in a part container, places the containers, shares one Sheet Rule, and knows that the design does not need the Assembly workbench.
             sources: [App/Features.cpp, SheetDesignCommands.py]
+          - path: how-to/hold-a-product.adoc
+            title: Make an insert that holds a product
+            goal: The reader puts a product, an outer box, and partition cards in their part containers, and cuts each card to the shape of the product with Cut by Solid.
+            sources: [App/SheetModel.cpp, App/Features.cpp, SheetDesignCommands.py, SheetDesignBoxStyles.py]
           - path: how-to/make-a-drawing.adoc
             title: Make a drawing of a flat pattern
             goal: The reader makes a TechDraw page with bend notes and a bend table.
@@ -159,6 +163,7 @@ sections:
           - {path: reference/commands/extend.adoc, title: Extend, command: SheetDesign_Extend, feature: "SheetDesign::Extend"}
           - {path: reference/commands/sketched-bend.adoc, title: Sketched Bend, command: SheetDesign_SketchedBend, feature: "SheetDesign::SketchedBend"}
           - {path: reference/commands/cut.adoc, title: Cut, command: SheetDesign_Cut, feature: "SheetDesign::Cut"}
+          - {path: reference/commands/cut-by-solid.adoc, title: Cut by Solid, command: SheetDesign_CutBySolid, feature: "SheetDesign::CutBySolid"}
           - {path: reference/commands/corner-relief.adoc, title: Corner Relief, command: SheetDesign_CornerRelief, feature: "SheetDesign::CornerRelief"}
           - {path: reference/commands/form.adoc, title: Form, command: SheetDesign_Form, feature: "SheetDesign::Form"}
           - {path: reference/commands/perforation.adoc, title: Perforation, command: SheetDesign_Perforation, feature: "SheetDesign::Perforation"}
@@ -185,3 +190,9 @@ sections:
             title: Glossary
             generated: true
             sources: [Roadmap/ADR/ADR-000.md]
+      - title: Scripting
+        pages:
+          - path: reference/python-api.adoc
+            title: Python API
+            goal: The reader makes and changes a sheet part in a Python script, reads its sheet model, and gets its outputs without the graphical interface.
+            sources: [App/AppSheetDesign.cpp, App/Features.h, SheetDesignCommands.py, SheetDesignExport.py, SheetDesignDrawing.py, SheetDesignFold.py, SheetDesignBoxStyles.py]

@@ -20,7 +20,8 @@ This page says where the borders are. For the details, it links to the page that
 |Part of FreeCAD |What Sheet Design uses it for |Read more
 |https://wiki.freecad.org/Sketcher_Workbench[Sketcher] |The outline of a panel, a blank, a cut, and bend lines. |xref:how-to/fold-a-blank.adoc[Fold a flat blank]
 |https://wiki.freecad.org/PartDesign_Workbench[Part Design] |The Body holds the features of one part. |<<part-design,Part Design>>
-|https://wiki.freecad.org/Std_Part[Part containers] and https://wiki.freecad.org/Std_Group[groups] |One container for each piece. The position of a Sheet Rule in the tree. |xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]
+|https://wiki.freecad.org/Std_Part[Part containers] and https://wiki.freecad.org/Std_Group[groups] |One container for each piece, and its position. The position of a Sheet Rule in the tree. |xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]
+|https://wiki.freecad.org/Assembly_Workbench[Assembly] |Not necessary. A design with several pieces can be in an Assembly, and the features follow its placements. |xref:how-to/organize-several-pieces.adoc#assembly[Assembly]
 |https://wiki.freecad.org/Material[Material system] |The bend data of a material, and its appearance. |<<materials,Materials>>
 |https://wiki.freecad.org/TechDraw_Workbench[TechDraw] |The drawing of a flat pattern. |<<techdraw,TechDraw>>
 |===
